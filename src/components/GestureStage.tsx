@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
-import { PROFILE, SOCIAL_PROFILES, type CredentialItem, type ProjectItem } from '@/data/portfolio';
+import { FEATURED_LINKS, PROFILE, SOCIAL_PROFILES, type CredentialItem, type ProjectItem } from '@/data/portfolio';
 import { beatDataAttrs, span, type Gesture } from '@/lib/scrollBeats';
 
 export interface GestureStageProps {
@@ -80,6 +80,32 @@ const Title: React.FC<{ text: string }> = ({ text }) => (
   </>
 );
 
+type FeaturedLink = (typeof FEATURED_LINKS)[number];
+type Tip = { track: string; dir: 'left' | 'right' | 'up'; project: FeaturedLink };
+
+const ProjectCard: React.FC<{ project: FeaturedLink }> = ({ project }) => (
+  <a className="project-card" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Mở ${project.title} (tab mới)`}>
+    <img className="project-card-image" src={`${import.meta.env.BASE_URL}projects/${project.image}`} alt="" />
+    <span className="project-card-content">
+      <span className="project-card-title">{project.title} <ArrowUpRight size={16} aria-hidden="true" /></span>
+      <span className="project-card-description">{project.subtitle}</span>
+      <span className="project-card-action">Mở trải nghiệm ↗</span>
+    </span>
+  </a>
+);
+
+const TipBeat: React.FC<{ t0: number; t1: number; rise: number; lower: number; gesture: Gesture; tips: Tip[] }> = ({ t0, t1, rise, lower, gesture, tips }) => (
+  <section className="gs-beat" data-fx="focus" data-tips="true" data-act={Math.min(2, Math.floor(t0 / 10))}
+    {...beatDataAttrs(span(t0, t1, { gesture, formed: rise, fading: lower }))}>
+    {tips.map((tip) => <React.Fragment key={tip.track}>
+      <div className="gs-anchor gs-tip" data-tip={tip.track} data-dir={tip.dir}>
+        <div data-beat-stage="true" className="cinema-flank-container pointer-events-auto"><ProjectCard project={tip.project} /></div>
+      </div>
+      <i className="gs-spark" aria-hidden="true" />
+    </React.Fragment>)}
+  </section>
+);
+
 export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
   <>
     <Beat id="act-studio" t0={0} t1={1.75} fx="fade" gesture="wave" place={{ kind: 'low' }} holdStart>
@@ -99,17 +125,28 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng nhau |sáng tạo|" /></h2>
       <a className="cinema-link-action gs-link mt-3" href="https://zypage.com/donation" target="_blank" rel="noopener noreferrer">Ghé thăm ZyPage <ArrowUpRight size={14} /></a>
     </Beat>
-    <Beat id="act-works" t0={10.25} t1={14} fx="focus" gesture="calm" place={{ kind: 'low' }}>
-      <p className="cinema-kicker">Mục tiêu trên ZyPage</p>
-      <h2 className="cinema-display-title cinema-hero-title mt-2"><Title text="Làm game về |giáo dục|" /></h2>
-      <p className="cinema-subtitle mt-3">Game 2D, 3D và VR thực tế ảo tăng cường.</p>
+    <Beat id="act-works" t0={10.25} t1={10.9} fx="focus" gesture="calm" place={{ kind: 'low' }}>
+      <p className="cinema-kicker">Các dự án của Khánh</p>
+      <h2 className="cinema-display-title cinema-hero-title mt-2"><Title text="Khám phá |dự án|" /></h2>
     </Beat>
-    <Beat t0={14.4} t1={19.8} fx="wipe" gesture="calm" place={{ kind: 'low' }}>
-      <p className="cinema-kicker">Ý tưởng & cộng đồng</p>
-      <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng khám phá |những ý tưởng mới|" /></h2>
-      <a className="cinema-link-action gs-link mt-3" href="https://zypage.com/donation" target="_blank" rel="noopener noreferrer">Xem mục tiêu trên ZyPage <ArrowUpRight size={14} /></a>
+    <TipBeat t0={11} rise={11.5} lower={12.25} t1={12.6} gesture="point-right" tips={[{ track: 'office-right', dir: 'right', project: FEATURED_LINKS[0] }]} />
+    <TipBeat t0={12.9} rise={13.25} lower={13.75} t1={14.05} gesture="point-left" tips={[{ track: 'office-left', dir: 'left', project: FEATURED_LINKS[1] }]} />
+    <TipBeat t0={14.45} rise={15} lower={15.75} t1={16.05} gesture="both" tips={[
+      { track: 'office-both-l', dir: 'left', project: FEATURED_LINKS[2] },
+      { track: 'office-both-r', dir: 'right', project: FEATURED_LINKS[3] },
+    ]} />
+    <TipBeat t0={16.5} rise={17} lower={17.75} t1={18.05} gesture="point-up" tips={[{ track: 'office-up', dir: 'up', project: FEATURED_LINKS[4] }]} />
+    <Beat t0={18.1} t1={19.8} fx="fade" gesture="calm" place={{ kind: 'low' }}>
+      <p className="cinema-kicker">Các trải nghiệm trực tuyến</p>
+      <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Tất cả |dự án|" /></h2>
+      <p className="gs-row mt-4">{FEATURED_LINKS.map((p) => <a key={p.href} className="cinema-link-action gs-link" href={p.href} target="_blank" rel="noopener noreferrer">{p.title} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</p>
     </Beat>
-    <Beat id="act-credentials" t0={20.3} t1={24} fx="dots" gesture="calm" place={{ kind: 'low' }}>
+    <Beat id="act-credentials" t0={20.3} t1={20.9} fx="dots" gesture="calm" place={{ kind: 'low' }}>
+      <p className="cinema-kicker">Thêm một trải nghiệm</p>
+      <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Khám phá |AI coding|" /></h2>
+    </Beat>
+    <TipBeat t0={21} rise={21.5} lower={22} t1={22.35} gesture="point-right" tips={[{ track: 'lab-right', dir: 'right', project: FEATURED_LINKS[5] }]} />
+    <Beat t0={22.7} t1={24.05} fx="focus" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Mạng xã hội</p>
       <h2 className="cinema-display-title cinema-hero-title mt-2"><Title text="Gặp nhau |trực tuyến|" /></h2>
       <p className="cinema-subtitle mt-3">Theo dõi và kết nối với Lê Xuân Khánh.</p>

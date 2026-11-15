@@ -1211,3 +1211,29 @@ html {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--room-accent) 50%, transparent) #06080d;
 }
+
+/* Illustrated, self-hosted project previews follow the pointing hand. */
+.project-card {
+  display: block;
+  overflow: hidden;
+  width: min(100%, 19rem);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 0.8rem;
+  background: rgb(7 12 20 / 0.94);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+  color: white;
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.project-card:hover, .project-card:focus-visible { border-color: var(--gs-accent); transform: translateY(-3px); }
+.project-card:focus-visible { outline: 2px solid var(--gs-accent); outline-offset: 3px; }
+.project-card-image { display: block; width: 100%; aspect-ratio: 2.4 / 1; object-fit: cover; }
+.project-card-content { display: block; padding: 0.65rem 0.8rem 0.75rem; }
+.project-card-title { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-weight: 700; font-size: clamp(0.8rem, 1.2vw, 1rem); }
+.project-card-description { display: block; margin-top: 0.2rem; color: #cbd5e1; font-size: 0.75rem; }
+.project-card-action { display: block; margin-top: 0.35rem; color: var(--gs-accent); font-size: 0.7rem; font-weight: 700; }
+.gs-tip[data-tight] .project-card-description, .gs-tip[data-tight] .project-card-action { display: none; }
+.gs-beat[data-dock='2'] .project-card { display: flex; align-items: center; width: min(100%, 24rem); }
+.gs-beat[data-dock='2'] .project-card-image { width: 38%; flex: 0 0 38%; }
+.gs-beat[data-dock='2'] .project-card-description { display: none; }
