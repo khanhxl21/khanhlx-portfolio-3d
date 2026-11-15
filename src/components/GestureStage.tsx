@@ -112,7 +112,6 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
       <p className="cinema-kicker">{PROFILE.location}</p>
       <h1 className="cinema-display-title cinema-hero-title mt-2"><Title text="Xin chào, tôi là |Lê Xuân Khánh.|" /></h1>
       <p className="cinema-subtitle mx-auto mt-3">Chào mừng bạn đến với trang cá nhân của tôi.</p>
-      <p className="cinema-subtitle mx-auto mt-2 text-xs">Video minh họa từ dự án gốc của Aayush Bhatta, không phải hình ảnh Lê Xuân Khánh.</p>
       <p className="gs-cue mt-5" aria-live="polite"><span className="gs-cue-loading">Đang tải video…</span><span className="gs-cue-ready">Cuộn để khám phá <ArrowDown size={13} aria-hidden="true" /></span></p>
     </Beat>
     <Beat t0={2} t1={4.9} fx="focus" gesture="turn" place={{ kind: 'side', side: 'right', u: 0.16, v: 0.47 }}>
