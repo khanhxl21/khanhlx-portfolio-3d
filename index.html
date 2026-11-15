@@ -20,10 +20,10 @@
     <meta property="og:image" content="https://aayushifty.is-a.dev/meta/avatar-square.png" />
     <link rel="canonical" href="https://aayushifty.is-a.dev/" />
 
-    <link rel="icon" type="image/png" sizes="64x64" href="/meta/favicon-64.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/meta/icon-192.png" />
-    <link rel="apple-touch-icon" href="/meta/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/png" sizes="64x64" href="%BASE_URL%meta/favicon-64.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%meta/icon-192.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%meta/apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
 
     <script type="application/ld+json">
       {
@@ -79,14 +79,14 @@
 
     <!-- The start reel: the app streams it, then swaps in the sharpest reel the device can hold -->
     <script>
-      window.__reel = { url: '/video/aayush-reel-720.mp4?v=20261112s8' };
+      window.__reel = { url: '%BASE_URL%video/aayush-reel-720.mp4?v=20261112s8' };
     </script>
 
     <!-- Preload opening hero frame for instant LCP -->
     <link
       rel="preload"
       as="image"
-      href="/frames/clip1/001.webp?v=20261112s4"
+      href="%BASE_URL%frames/clip1/001.webp?v=20261112s4"
       type="image/webp"
       fetchpriority="high"
     />

@@ -18,7 +18,7 @@ declare global {
 }
 
 /** The start reel: 720p, under 4 MB, so the whole film is playable within seconds of opening. */
-export const pickReelUrl = (): string => window.__reel?.url ?? '/video/aayush-reel-720.mp4?v=20261112s8';
+export const pickReelUrl = (): string => window.__reel?.url ?? `${import.meta.env.BASE_URL}video/aayush-reel-720.mp4?v=20261112s8`;
 
 /**
  * The sharpest reel this screen can actually show, fetched after the light one and swapped in.
@@ -36,10 +36,10 @@ export function pickUpgradeUrl(): string | null {
   // Phones take the 1080p copy: many cannot hardware-decode 2560x1440, and it is a third of the
   // download on mobile data. screen.* is the physical display, unaffected by layout or resizing.
   const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 768;
-  return lowMemory || phone ? '/video/aayush-reel-1080.mp4?v=20261112s8' : '/video/aayush-reel.mp4?v=20261112s8';
+  return lowMemory || phone ? `${import.meta.env.BASE_URL}video/aayush-reel-1080.mp4?v=20261112s8` : `${import.meta.env.BASE_URL}video/aayush-reel.mp4?v=20261112s8`;
 }
 
-export const HERO_POSTER_URL = '/frames/clip1/001.webp?v=20261112s4';
+export const HERO_POSTER_URL = `${import.meta.env.BASE_URL}frames/clip1/001.webp?v=20261112s4`;
 
 export function getClipMeta(clipIndex: 0 | 1 | 2) {
   return CINEMA_CLIPS[clipIndex];
