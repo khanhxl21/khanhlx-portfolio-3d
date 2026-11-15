@@ -104,4 +104,8 @@ export const FEATURED_LINKS = [
   { title: 'Mesh Avatar Studio', subtitle: 'Điều khiển avatar trên trình duyệt', href: 'https://khanhlegood12.github.io/mesh-avatar-studio/play/', image: 'mesh-avatar.svg' },
   { title: 'Campus 3D', subtitle: 'Khám phá thế giới 3D', href: 'https://khanh-campus-3d.vercel.app/', image: 'campus.svg' },
   { title: 'AI Coding Dictionary', subtitle: 'Từ điển thuật ngữ AI coding', href: 'https://dictionary-of-ai-coding.vercel.app/', image: 'dictionary.svg' },
+  { title: 'Photomates', subtitle: 'Chụp ảnh cùng bạn bè', href: 'https://syntblockchain.github.io/photomates/', image: 'photomates.svg' },
+  { title: 'Tankmates', subtitle: 'Đấu xe tăng cùng bạn bè', href: 'https://syntblockchain.github.io/tankmates/', image: 'tankmates.svg' },
+  { title: 'Steel Storm', subtitle: 'Trò chơi xe tăng', href: 'https://syntblockchain.github.io/tank-game-steel-storm/', image: 'steel-storm.svg' },
+  { title: 'Pacmates', subtitle: 'Trò chơi mê cung cùng bạn bè', href: 'https://syntblockchain.github.io/pacmates/', image: 'pacmates.svg' },
 ] as const;
