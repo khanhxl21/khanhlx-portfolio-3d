@@ -142,16 +142,14 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
       <p className="gs-row mt-4">{FEATURED_LINKS.map((p) => <a key={p.href} className="cinema-link-action gs-link" href={p.href} target="_blank" rel="noopener noreferrer">{p.title} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</p>
     </Beat>
     <Beat id="act-credentials" t0={20.3} t1={20.9} fx="dots" gesture="calm" place={{ kind: 'low' }}>
-      <p className="cinema-kicker">Thêm một trải nghiệm</p>
-      <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Khám phá |AI coding|" /></h2>
+      <p className="cinema-kicker">Các trò chơi & trải nghiệm</p>
+      <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng |khám phá|" /></h2>
     </Beat>
-    <TipBeat t0={21} rise={21.5} lower={22} t1={22.35} gesture="point-right" tips={[{ track: 'lab-right', dir: 'right', project: FEATURED_LINKS[5] }]} />
-    <Beat t0={22.7} t1={24.05} fx="focus" gesture="calm" place={{ kind: 'low' }}>
-      <p className="cinema-kicker">Mạng xã hội</p>
-      <h2 className="cinema-display-title cinema-hero-title mt-2"><Title text="Gặp nhau |trực tuyến|" /></h2>
-      <p className="cinema-subtitle mt-3">Theo dõi và kết nối với Lê Xuân Khánh.</p>
-    </Beat>
-    <Beat t0={24.4} t1={28.4} fx="wipe" gesture="calm" place={{ kind: 'low' }}>
+    <TipBeat t0={21} rise={21.5} lower={22} t1={22.35} gesture="point-right" tips={[{ track: 'lab-right', dir: 'right', project: FEATURED_LINKS[6] }]} />
+    <TipBeat t0={22.7} rise={23} lower={23.75} t1={24.05} gesture="point-left" tips={[{ track: 'lab-left', dir: 'left', project: FEATURED_LINKS[7] }]} />
+    <TipBeat t0={24.45} rise={25} lower={25.25} t1={25.6} gesture="both" tips={[{ track: 'lab-both-r', dir: 'right', project: FEATURED_LINKS[8] }]} />
+    <TipBeat t0={25.75} rise={26.25} lower={26.75} t1={27.05} gesture="point-up" tips={[{ track: 'lab-up', dir: 'up', project: FEATURED_LINKS[9] }]} />
+    <Beat t0={27.2} t1={28.4} fx="wipe" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Các kênh của tôi</p>
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng |kết nối|" /></h2>
       <p className="gs-row mt-4">{SOCIAL_PROFILES.map((s) => <a key={s.label} className="cinema-link-action gs-link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</p>
