@@ -49,10 +49,10 @@ export function span(
 }
 
 export const NAV_SCROLL_TARGETS: readonly NavScrollTarget[] = [
-  { id: 'act-studio', label: 'Studio', act: 0, globalProgress: 0.0 },
-  { id: 'act-works', label: 'Work', act: 1, globalProgress: 10.6 / 30 },
-  { id: 'act-credentials', label: 'Honors', act: 2, globalProgress: 20.6 / 30 },
-  { id: 'section-contact', label: 'Contact', act: 2, globalProgress: 29.4 / 30 },
+  { id: 'act-studio', label: 'Giới thiệu', act: 0, globalProgress: 0.0 },
+  { id: 'act-works', label: 'Ý tưởng', act: 1, globalProgress: 10.6 / 30 },
+  { id: 'act-credentials', label: 'Kết nối', act: 2, globalProgress: 20.6 / 30 },
+  { id: 'section-contact', label: 'Liên hệ', act: 2, globalProgress: 29.4 / 30 },
 ];
 
 export const SECTION_PROGRESS_MAP: Record<string, number> = Object.fromEntries(

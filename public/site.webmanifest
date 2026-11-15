@@ -1,14 +1,10 @@
 {
-  "name": "Aayush Bhatta (@aayushifty)",
-  "short_name": "aayushifty",
-  "description": "Developer portfolio of Aayush Bhatta (@aayushifty) from Kathmandu, Nepal.",
+  "name": "Lê Xuân Khánh — Trang cá nhân",
+  "short_name": "KhanhLX",
+  "description": "Trang cá nhân và các kênh mạng xã hội của Lê Xuân Khánh.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#06080d",
   "theme_color": "#f5c46b",
-  "icons": [
-    { "src": "meta/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "meta/avatar-square.png", "sizes": "512x512", "type": "image/png" }
-  ]
+  "icons": [{ "src": "meta/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
-

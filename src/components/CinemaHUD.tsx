@@ -1,5 +1,5 @@
 import React from 'react';
-import { CINEMA_CLIPS } from '@/data/portfolio';
+import { CINEMA_CLIPS, PROFILE } from '@/data/portfolio';
 import { NAV_SCROLL_TARGETS } from '@/lib/scrollBeats';
 import { cn } from '@/lib/utils';
 
@@ -47,7 +47,7 @@ export const CinemaHUD: React.FC<CinemaHUDProps> = ({
           onClick={() => onNavigateSection('act-studio')}
           className="pointer-events-auto font-display text-base font-extrabold tracking-wide text-white transition hover:text-[color:var(--room-accent)] sm:text-xl [text-shadow:0_2px_12px_rgb(0_0_0/0.85)]"
         >
-          Aayush Bhatta
+          {PROFILE.fullName}
         </button>
 
         <nav
@@ -78,7 +78,7 @@ export const CinemaHUD: React.FC<CinemaHUDProps> = ({
             onClick={() => onNavigateSection('section-contact')}
             className="cinema-link-action min-h-9 font-sans text-xs font-bold tracking-wide text-[color:var(--room-accent)] hover:text-white"
           >
-            Contact
+            Liên hệ
           </button>
         </nav>
       </div>
