@@ -72,7 +72,7 @@ export const CinemaHUD: React.FC<CinemaHUDProps> = ({
                 type="button"
                 onClick={() => onNavigateSection(item.id)}
                 className={cn(
-                  'hidden min-h-9 font-sans text-xs tracking-wide transition md:inline-flex md:items-center [text-shadow:0_2px_10px_rgb(0_0_0/0.85)]',
+                  'hidden min-h-9 font-sans text-xs tracking-wide transition lg:inline-flex lg:items-center [text-shadow:0_2px_10px_rgb(0_0_0/0.85)]',
                   isHighlighted
                     ? 'font-bold text-[color:var(--room-accent)]'
                     : 'font-medium text-slate-200/85 hover:text-white'
@@ -103,7 +103,7 @@ export const CinemaHUD: React.FC<CinemaHUDProps> = ({
         </nav>
       </div>
       {linksOpen && (
-        <div id="mobile-links-panel" className="mobile-links-panel pointer-events-auto" data-lenis-prevent>
+        <div id="mobile-links-panel" className="mobile-links-panel pointer-events-auto" role="region" aria-label="Danh sách liên kết" data-lenis-prevent>
           <p className="mobile-links-heading">Dự án</p>
           <div className="mobile-links-list">
             {FEATURED_LINKS.map((project) => (
