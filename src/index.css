@@ -1237,3 +1237,76 @@ html {
 .gs-beat[data-dock='2'] .project-card { display: flex; align-items: center; width: min(100%, 24rem); }
 .gs-beat[data-dock='2'] .project-card-image { width: 38%; flex: 0 0 38%; }
 .gs-beat[data-dock='2'] .project-card-description { display: none; }
+
+/* Keep the docked finger cards wide enough to paint and receive taps on phones. */
+.gs-tip[data-fit='dock'] {
+  width: 100%;
+  flex: 0 0 auto;
+}
+.gs-tip[data-fit='dock'] [data-beat-stage],
+.gs-tip[data-fit='dock'] .project-card {
+  pointer-events: auto;
+}
+.gs-tip[data-fit='dock'] .project-card {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+/* A stable directory lets touch users reach every link without stopping the reel on a frame. */
+.mobile-links-toggle, .mobile-links-panel { display: none; }
+@media (max-width: 767px) {
+  .mobile-links-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 0.7rem;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 999px;
+    background: rgb(6 8 13 / 0.8);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    touch-action: manipulation;
+  }
+  .mobile-links-panel {
+    display: block;
+    position: absolute;
+    top: 4.25rem;
+    right: 1rem;
+    width: min(23rem, calc(100vw - 2rem));
+    max-height: min(70dvh, 36rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 1rem;
+    background: rgb(7 12 20 / 0.97);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.6);
+  }
+  .mobile-links-heading {
+    margin: 0.5rem 0.5rem 0.3rem;
+    color: #7fe9df;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .mobile-links-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0.55rem 0.65rem;
+    border-radius: 0.5rem;
+    color: #f1f5f9;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+  .mobile-links-list a:focus-visible, .mobile-links-list a:active {
+    outline: 2px solid #7fe9df;
+    background: rgb(255 255 255 / 0.08);
+  }
+  .gs-row .gs-link { min-height: 44px; touch-action: manipulation; }
+}
