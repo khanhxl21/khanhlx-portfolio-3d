@@ -98,14 +98,14 @@ export const SOCIAL_PROFILES = [
 
 /** Live experiences shared by Khánh. Thumbnails are locally hosted illustrations. */
 export const FEATURED_LINKS = [
-  { title: 'Portfolio 3D', subtitle: 'Trang cá nhân tương tác', href: 'https://xuankhanh1612.github.io/khanhlx-portfolio-3d/', image: 'portfolio.svg' },
+  { title: 'AI Coding Dictionary', subtitle: 'Từ điển thuật ngữ AI coding', href: 'https://dictionary-of-ai-coding.vercel.app/', image: 'dictionary.svg' },
   { title: 'HandChord', subtitle: 'Chơi nhạc bằng cử chỉ tay', href: 'https://xuankhanh1612.github.io/handchord/', image: 'handchord.svg' },
   { title: 'AITuber OnAir', subtitle: 'Trò chuyện cùng avatar Miko', href: 'https://khanhlx6.github.io/aituber-onair/mesh-avatar-chat/', image: 'aituber.svg' },
   { title: 'Mesh Avatar Studio', subtitle: 'Điều khiển avatar trên trình duyệt', href: 'https://khanhlegood12.github.io/mesh-avatar-studio/play/', image: 'mesh-avatar.svg' },
   { title: 'Campus 3D', subtitle: 'Khám phá thế giới 3D', href: 'https://khanh-campus-3d.vercel.app/', image: 'campus.svg' },
-  { title: 'AI Coding Dictionary', subtitle: 'Từ điển thuật ngữ AI coding', href: 'https://dictionary-of-ai-coding.vercel.app/', image: 'dictionary.svg' },
   { title: 'Photomates', subtitle: 'Chụp ảnh cùng bạn bè', href: 'https://syntblockchain.github.io/photomates/', image: 'photomates.svg' },
   { title: 'Tankmates', subtitle: 'Đấu xe tăng cùng bạn bè', href: 'https://syntblockchain.github.io/tankmates/', image: 'tankmates.svg' },
   { title: 'Steel Storm', subtitle: 'Trò chơi xe tăng', href: 'https://syntblockchain.github.io/tank-game-steel-storm/', image: 'steel-storm.svg' },
   { title: 'Pacmates', subtitle: 'Trò chơi mê cung cùng bạn bè', href: 'https://syntblockchain.github.io/pacmates/', image: 'pacmates.svg' },
+  { title: 'Candymates', subtitle: 'Ghép kẹo cùng bạn bè', href: 'https://syntblockchain.github.io/candymates/', image: 'candymates.svg' },
 ] as const;
