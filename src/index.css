@@ -1254,7 +1254,7 @@ html {
 
 /* A stable directory lets touch users reach every link without stopping the reel on a frame. */
 .mobile-links-toggle, .mobile-links-panel { display: none; }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .mobile-links-toggle {
     display: inline-flex;
     align-items: center;
@@ -1309,4 +1309,66 @@ html {
     background: rgb(255 255 255 / 0.08);
   }
   .gs-row .gs-link { min-height: 44px; touch-action: manipulation; }
+}
+
+/* Responsive layout: keep controls reachable and the video uncluttered at any aspect ratio. */
+.gs-link-list {
+  max-height: min(42dvh, 18rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.15rem 0.35rem;
+}
+.gs-link-list .gs-link { min-height: 44px; touch-action: manipulation; }
+
+@media (max-width: 1023px) {
+  .mobile-links-panel {
+    top: max(4.25rem, calc(env(safe-area-inset-top) + 3.75rem));
+    right: max(1rem, env(safe-area-inset-right));
+    max-height: min(70dvh, 36rem);
+  }
+  .gs-beat[data-dock] {
+    padding-bottom: max(4.5dvh, calc(env(safe-area-inset-bottom) + 1.25rem));
+  }
+}
+
+@media (max-width: 699px) {
+  .cinema-hud-arrive > div:nth-of-type(2) {
+    gap: 0.5rem;
+    padding-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+  .cinema-hud-arrive nav { gap: 0.5rem; }
+  .cinema-hud-arrive nav > .cinema-link-action { min-height: 44px; }
+  .gs-anchor.gs-low, .gs-anchor.gs-side[data-side] {
+    bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+  }
+  .gs-anchor.gs-low .cinema-hero-title {
+    font-size: clamp(2rem, 9vw, 3.2rem);
+    line-height: 1;
+  }
+  .gs-anchor.gs-low .cinema-scene-title { font-size: clamp(1.9rem, 7.5vw, 2.7rem); }
+  .gs-row { gap: 0 0.9rem; }
+  .gs-beat[data-dock] { gap: 0.6rem; }
+  .gs-beat[data-dock='1'] .project-card {
+    display: flex;
+    align-items: center;
+    width: min(100%, 25rem);
+  }
+  .gs-beat[data-dock='1'] .project-card-image { width: 40%; flex: 0 0 40%; }
+  .gs-beat[data-dock='1'] .project-card-content { flex: 1; min-width: 0; }
+}
+
+@media (max-height: 500px) {
+  .gs-anchor.gs-low, .gs-anchor.gs-side[data-side] {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .gs-anchor.gs-low .cinema-hero-title,
+  .gs-anchor.gs-low .cinema-scene-title { font-size: clamp(1.65rem, 6vh, 2.5rem); }
+  .gs-link-list { max-height: 32dvh; }
+  .gs-beat[data-dock] { gap: 0.35rem; padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+  .gs-beat[data-dock] .project-card { display: flex; align-items: center; width: min(100%, 25rem); }
+  .gs-beat[data-dock] .project-card-image { width: 32%; flex: 0 0 32%; }
+  .gs-beat[data-dock] .project-card-description { display: none; }
+  .mobile-links-panel { max-height: calc(100dvh - 5rem); }
 }

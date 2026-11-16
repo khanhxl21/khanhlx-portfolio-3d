@@ -101,7 +101,7 @@ export function applyFingertips(t: number): void {
       const hx = W / 2 + (hold[0] - 0.5) * vidW;
       const hy = (H - vidH) * 0.24 + hold[1] * vidH;
       const room = (el.dataset.dir === 'left' ? hx : W - hx) - gap - margin;
-      const fit: Fit = W < 700 || hx <= 0 || hx >= W ? 'dock' : room >= 190 ? 'beside' : 'above';
+      const fit: Fit = W < 700 || W / H <= 5 / 4 || hx <= 0 || hx >= W ? 'dock' : room >= 190 ? 'beside' : 'above';
       if (fit === 'dock') anyDock = true;
       // tight: too little space between the top bar and the finger to stack a block over the hand
       placed.push({ el, sx, sy, hx, hy, room, fit, tight: fit === 'above' && hy - 48 < 200 });

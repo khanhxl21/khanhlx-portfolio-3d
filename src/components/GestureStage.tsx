@@ -138,7 +138,7 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
     <Beat t0={18.1} t1={19.8} fx="fade" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Các trải nghiệm trực tuyến</p>
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Tất cả |dự án|" /></h2>
-      <p className="gs-row mt-4">{FEATURED_LINKS.map((p) => <a key={p.href} className="cinema-link-action gs-link" href={p.href} target="_blank" rel="noopener noreferrer">{p.title} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</p>
+      <div className="gs-row gs-link-list mt-4" data-lenis-prevent>{FEATURED_LINKS.map((p) => <a key={p.href} className="cinema-link-action gs-link" href={p.href} target="_blank" rel="noopener noreferrer">{p.title} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</div>
     </Beat>
     <Beat id="act-credentials" t0={20.3} t1={20.9} fx="dots" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Các trò chơi & trải nghiệm</p>
@@ -151,12 +151,12 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
     <Beat t0={27.2} t1={28.4} fx="wipe" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Các kênh của tôi</p>
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng |kết nối|" /></h2>
-      <p className="gs-row mt-4">{SOCIAL_PROFILES.map((s) => <a key={s.label} className="cinema-link-action gs-link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</p>
+      <div className="gs-row gs-link-list mt-4" data-lenis-prevent>{SOCIAL_PROFILES.map((s) => <a key={s.label} className="cinema-link-action gs-link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</div>
     </Beat>
     <Beat id="section-contact" t0={28.6} t1={30} fx="focus" gesture="calm" place={{ kind: 'low' }} holdEnd>
       <p className="cinema-kicker">Liên hệ</p>
       <h2 className="cinema-display-title cinema-hero-title mt-2"><Title text="Hãy cùng |trò chuyện|" /></h2>
-      <p className="gs-row mt-4">{SOCIAL_PROFILES.map((s) => <a key={s.label} className="cinema-link-action gs-link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</p>
+      <div className="gs-row gs-link-list mt-4" data-lenis-prevent>{SOCIAL_PROFILES.map((s) => <a key={s.label} className="cinema-link-action gs-link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</div>
       <p className="gs-row mt-2"><button type="button" className="cinema-link-action gs-link" onClick={onBackToTop}><ArrowUp size={13} aria-hidden="true" /> Về đầu trang</button></p>
     </Beat>
   </>
