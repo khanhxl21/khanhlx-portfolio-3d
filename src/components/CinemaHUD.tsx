@@ -1,5 +1,5 @@
-import React from 'react';
-import { CINEMA_CLIPS, PROFILE } from '@/data/portfolio';
+import React, { useEffect, useState } from 'react';
+import { CINEMA_CLIPS, FEATURED_LINKS, PROFILE, SOCIAL_PROFILES } from '@/data/portfolio';
 import { NAV_SCROLL_TARGETS } from '@/lib/scrollBeats';
 import { cn } from '@/lib/utils';
 
@@ -19,6 +19,16 @@ export const CinemaHUD: React.FC<CinemaHUDProps> = ({
   progressBarRef,
 }) => {
   const activeClip = CINEMA_CLIPS[activeAct];
+  const [linksOpen, setLinksOpen] = useState(false);
+
+  useEffect(() => {
+    if (!linksOpen) return;
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') setLinksOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [linksOpen]);
 
   return (
     <header className="cinema-hud-arrive pointer-events-none fixed inset-x-0 top-0 z-40 pb-6">
@@ -75,6 +85,16 @@ export const CinemaHUD: React.FC<CinemaHUDProps> = ({
 
           <button
             type="button"
+            className="mobile-links-toggle"
+            aria-expanded={linksOpen}
+            aria-controls="mobile-links-panel"
+            onClick={() => setLinksOpen((open) => !open)}
+          >
+            {linksOpen ? 'Đóng' : 'Tất cả link'}
+          </button>
+
+          <button
+            type="button"
             onClick={() => onNavigateSection('section-contact')}
             className="cinema-link-action min-h-9 font-sans text-xs font-bold tracking-wide text-[color:var(--room-accent)] hover:text-white"
           >
@@ -82,6 +102,26 @@ export const CinemaHUD: React.FC<CinemaHUDProps> = ({
           </button>
         </nav>
       </div>
+      {linksOpen && (
+        <div id="mobile-links-panel" className="mobile-links-panel pointer-events-auto" data-lenis-prevent>
+          <p className="mobile-links-heading">Dự án</p>
+          <div className="mobile-links-list">
+            {FEATURED_LINKS.map((project) => (
+              <a key={project.href} href={project.href} target="_blank" rel="noopener noreferrer" onClick={() => setLinksOpen(false)}>
+                {project.title} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+          <p className="mobile-links-heading">Mạng xã hội & liên hệ</p>
+          <div className="mobile-links-list">
+            {SOCIAL_PROFILES.map((profile) => (
+              <a key={profile.href} href={profile.href} target="_blank" rel="noopener noreferrer" onClick={() => setLinksOpen(false)}>
+                {profile.label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </header>
   );
 };
