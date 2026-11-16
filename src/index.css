@@ -1372,3 +1372,33 @@ html {
   .gs-beat[data-dock] .project-card-description { display: none; }
   .mobile-links-panel { max-height: calc(100dvh - 5rem); }
 }
+
+/* On touch WebKit, masked/filtered transformed layers can have unreliable hit testing.
+   Keep the reel timing, but use a simple opacity reveal and native anchor hit areas. */
+@media (hover: none) and (pointer: coarse) {
+  .cinema-perspective-stage { perspective: none; }
+  .gs-beat { position: absolute; }
+  .gs-beat[data-cinema-beat][data-beat-phase='active'] { pointer-events: none; }
+  .gs-beat [data-beat-stage] {
+    pointer-events: none;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  .gs-beat .gs-link-list,
+  .gs-beat a,
+  .gs-beat button {
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgb(127 233 223 / 0.3);
+  }
+  .gs-beat .gs-link-list {
+    touch-action: pan-y;
+  }
+  .gs-beat .project-card:hover,
+  .gs-beat .cinema-link-action:hover {
+    transform: none;
+  }
+}
