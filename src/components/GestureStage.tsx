@@ -128,13 +128,11 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
       <p className="cinema-kicker">Các dự án của Khánh</p>
       <h2 className="cinema-display-title cinema-hero-title mt-2"><Title text="Khám phá |dự án|" /></h2>
     </Beat>
-    <TipBeat t0={11} rise={11.5} lower={12.25} t1={12.6} gesture="point-right" tips={[{ track: 'office-right', dir: 'right', project: FEATURED_LINKS[0] }]} />
-    <TipBeat t0={12.9} rise={13.25} lower={13.75} t1={14.05} gesture="point-left" tips={[{ track: 'office-left', dir: 'left', project: FEATURED_LINKS[1] }]} />
-    <TipBeat t0={14.45} rise={15} lower={15.75} t1={16.05} gesture="both" tips={[
-      { track: 'office-both-l', dir: 'left', project: FEATURED_LINKS[2] },
-      { track: 'office-both-r', dir: 'right', project: FEATURED_LINKS[3] },
-    ]} />
-    <TipBeat t0={16.5} rise={17} lower={17.75} t1={18.05} gesture="point-up" tips={[{ track: 'office-up', dir: 'up', project: FEATURED_LINKS[4] }]} />
+    <TipBeat t0={11} rise={11.4} lower={12} t1={12.25} gesture="point-right" tips={[{ track: 'office-right', dir: 'right', project: FEATURED_LINKS[0] }]} />
+    <TipBeat t0={12.4} rise={12.7} lower={13.65} t1={14} gesture="point-left" tips={[{ track: 'office-left', dir: 'left', project: FEATURED_LINKS[1] }]} />
+    <TipBeat t0={14.05} rise={14.4} lower={15.15} t1={15.4} gesture="point-right" tips={[{ track: 'office-low-right', dir: 'right', project: FEATURED_LINKS[2] }]} />
+    <TipBeat t0={15.5} rise={15.8} lower={16.5} t1={16.8} gesture="point-up" tips={[{ track: 'office-up-left', dir: 'left', project: FEATURED_LINKS[3] }]} />
+    <TipBeat t0={16.9} rise={17.25} lower={17.8} t1={18.05} gesture="point-right" tips={[{ track: 'office-late-right', dir: 'right', project: FEATURED_LINKS[4] }]} />
     <Beat t0={18.1} t1={19.8} fx="fade" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Các trải nghiệm trực tuyến</p>
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Tất cả |dự án|" /></h2>
@@ -145,9 +143,9 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng |khám phá|" /></h2>
     </Beat>
     <TipBeat t0={21} rise={21.5} lower={22} t1={22.35} gesture="point-right" tips={[{ track: 'lab-right', dir: 'right', project: FEATURED_LINKS[5] }]} />
-    <TipBeat t0={22.7} rise={23} lower={23.75} t1={24.05} gesture="point-left" tips={[{ track: 'lab-left', dir: 'left', project: FEATURED_LINKS[6] }]} />
-    <TipBeat t0={24.45} rise={25} lower={25.25} t1={25.6} gesture="both" tips={[{ track: 'lab-both-l', dir: 'left', project: FEATURED_LINKS[9] }, { track: 'lab-both-r', dir: 'right', project: FEATURED_LINKS[7] }]} />
-    <TipBeat t0={25.75} rise={26.25} lower={26.75} t1={27.05} gesture="point-up" tips={[{ track: 'lab-up', dir: 'up', project: FEATURED_LINKS[8] }]} />
+    <TipBeat t0={22.6} rise={23} lower={23.6} t1={23.9} gesture="point-left" tips={[{ track: 'lab-left', dir: 'left', project: FEATURED_LINKS[6] }]} />
+    <TipBeat t0={24} rise={24.3} lower={25} t1={25.3} gesture="both" tips={[{ track: 'lab-both-l', dir: 'left', project: FEATURED_LINKS[9] }, { track: 'lab-both-r', dir: 'right', project: FEATURED_LINKS[7] }]} />
+    <TipBeat t0={25.5} rise={25.9} lower={26.6} t1={26.9} gesture="point-up" tips={[{ track: 'lab-up-left', dir: 'left', project: FEATURED_LINKS[8] }]} />
     <Beat t0={27.2} t1={28.4} fx="wipe" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Các kênh của tôi</p>
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng |kết nối|" /></h2>
