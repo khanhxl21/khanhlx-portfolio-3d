@@ -108,4 +108,6 @@ export const FEATURED_LINKS = [
   { title: 'Steel Storm', subtitle: 'Trò chơi xe tăng', href: 'https://syntblockchain.github.io/tank-game-steel-storm/', image: 'steel-storm.svg' },
   { title: 'Pacmates', subtitle: 'Trò chơi mê cung cùng bạn bè', href: 'https://syntblockchain.github.io/pacmates/', image: 'pacmates.svg' },
   { title: 'Candymates', subtitle: 'Ghép kẹo cùng bạn bè', href: 'https://syntblockchain.github.io/candymates/', image: 'candymates.svg' },
+  { title: 'Game9K', subtitle: 'Thư viện trò chơi được tuyển chọn', href: 'https://game9k-theme.vercel.app/', image: 'game9k.svg' },
+  { title: 'Theme9K', subtitle: 'Khám phá chủ đề thiết kế', href: 'https://theme9k.vercel.app/', image: 'theme9k.svg' },
 ] as const;
