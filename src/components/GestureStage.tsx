@@ -146,12 +146,12 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
     <TipBeat t0={22.6} rise={23} lower={23.6} t1={23.9} gesture="point-left" tips={[{ track: 'lab-left', dir: 'left', project: FEATURED_LINKS[6] }]} />
     <TipBeat t0={24} rise={24.3} lower={25} t1={25.3} gesture="both" tips={[{ track: 'lab-both-l', dir: 'left', project: FEATURED_LINKS[9] }, { track: 'lab-both-r', dir: 'right', project: FEATURED_LINKS[7] }]} />
     <TipBeat t0={25.5} rise={25.9} lower={26.6} t1={26.9} gesture="point-up" tips={[{ track: 'lab-up-left', dir: 'left', project: FEATURED_LINKS[8] }]} />
-    <Beat t0={27.2} t1={28.4} fx="wipe" gesture="calm" place={{ kind: 'low' }}>
+    <Beat t0={35.2} t1={36.6} fx="wipe" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Các kênh của tôi</p>
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng |kết nối|" /></h2>
       <div className="gs-row gs-link-list mt-4" data-lenis-prevent>{SOCIAL_PROFILES.map((s) => <a key={s.label} className="cinema-link-action gs-link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</div>
     </Beat>
-    <Beat id="section-contact" t0={28.6} t1={30} fx="focus" gesture="calm" place={{ kind: 'low' }} holdEnd>
+    <Beat id="section-contact" t0={36.8} t1={38.08} fx="focus" gesture="calm" place={{ kind: 'low' }} holdEnd>
       <p className="cinema-kicker">Liên hệ</p>
       <h2 className="cinema-display-title cinema-hero-title mt-2"><Title text="Hãy cùng |trò chuyện|" /></h2>
       <div className="gs-row gs-link-list mt-4" data-lenis-prevent>{SOCIAL_PROFILES.map((s) => <a key={s.label} className="cinema-link-action gs-link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</div>

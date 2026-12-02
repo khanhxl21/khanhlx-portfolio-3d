@@ -24,11 +24,11 @@ export interface NavScrollTarget {
   globalProgress: number;
 }
 
-/** The reel is 30s: three 10s rooms (studio, glass office, night lab), 240 frames each @ 24 fps. */
+/** Updated reel: first two acts are 10 seconds each, followed by an 18.08 second act. */
 const ACT_SECONDS = 10;
-const CLIP1_BOUNDARY = 1 / 3;
-const CLIP2_BOUNDARY = 2 / 3;
-export const VIDEO_DURATION_SECONDS = 30;
+const CLIP1_BOUNDARY = 10 / 38.08;
+const CLIP2_BOUNDARY = 20 / 38.08;
+export const VIDEO_DURATION_SECONDS = 38.08;
 
 /** Beat timing from absolute reel seconds, with a short fade at each end. */
 export function span(
@@ -42,7 +42,8 @@ export function span(
   } = {}
 ): BeatTimingSpec {
   const clip = Math.min(2, Math.floor(t0 / ACT_SECONDS)) as 0 | 1 | 2;
-  const p = (t: number): number => Number(((t - clip * ACT_SECONDS) / ACT_SECONDS).toFixed(4));
+  const clipDuration = clip === 2 ? VIDEO_DURATION_SECONDS - 20 : ACT_SECONDS;
+  const p = (t: number): number => Number(((t - clip * ACT_SECONDS) / clipDuration).toFixed(4));
   const fade = Math.min(0.3, (t1 - t0) / 3);
   const { formed = t0 + fade, fading = t1 - fade, ...rest } = opts;
   return { clip, inStart: p(t0), inEnd: p(formed), outStart: p(fading), outEnd: p(t1), ...rest };
@@ -50,9 +51,9 @@ export function span(
 
 export const NAV_SCROLL_TARGETS: readonly NavScrollTarget[] = [
   { id: 'act-studio', label: 'Giới thiệu', act: 0, globalProgress: 0.0 },
-  { id: 'act-works', label: 'Ý tưởng', act: 1, globalProgress: 10.6 / 30 },
-  { id: 'act-credentials', label: 'Kết nối', act: 2, globalProgress: 20.6 / 30 },
-  { id: 'section-contact', label: 'Liên hệ', act: 2, globalProgress: 29.4 / 30 },
+  { id: 'act-works', label: 'Ý tưởng', act: 1, globalProgress: 10.6 / VIDEO_DURATION_SECONDS },
+  { id: 'act-credentials', label: 'Kết nối', act: 2, globalProgress: 20.6 / VIDEO_DURATION_SECONDS },
+  { id: 'section-contact', label: 'Liên hệ', act: 2, globalProgress: 37.2 / VIDEO_DURATION_SECONDS },
 ];
 
 export const SECTION_PROGRESS_MAP: Record<string, number> = Object.fromEntries(
