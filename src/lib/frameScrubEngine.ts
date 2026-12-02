@@ -18,14 +18,14 @@ declare global {
 }
 
 /** Use the same updated reel on every device. */
-export const pickReelUrl = (): string => window.__reel?.url ?? `${import.meta.env.BASE_URL}video/aayush-reel-1080.mp4?v=20261122-new`;
+export const pickReelUrl = (): string => window.__reel?.url ?? `${import.meta.env.BASE_URL}video/aayush-reel-1080.mp4?v=20261202-reel`;
 
 /** All devices use the same updated reel so gestures stay in sync. */
 export function pickUpgradeUrl(): string | null {
   return null;
 }
 
-export const HERO_POSTER_URL = `${import.meta.env.BASE_URL}frames/clip1/khanh-opening.webp?v=20261122-new`;
+export const HERO_POSTER_URL = `${import.meta.env.BASE_URL}frames/clip1/khanh-opening.webp?v=20261202-reel`;
 
 export function getClipMeta(clipIndex: 0 | 1 | 2) {
   return CINEMA_CLIPS[clipIndex];
