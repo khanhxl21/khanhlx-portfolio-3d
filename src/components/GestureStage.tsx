@@ -146,6 +146,8 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
     <TipBeat t0={22.6} rise={23} lower={23.6} t1={23.9} gesture="point-left" tips={[{ track: 'lab-left', dir: 'left', project: FEATURED_LINKS[6] }]} />
     <TipBeat t0={24} rise={24.3} lower={25} t1={25.3} gesture="both" tips={[{ track: 'lab-both-l', dir: 'left', project: FEATURED_LINKS[9] }, { track: 'lab-both-r', dir: 'right', project: FEATURED_LINKS[7] }]} />
     <TipBeat t0={25.5} rise={25.9} lower={26.6} t1={26.9} gesture="point-up" tips={[{ track: 'lab-up-left', dir: 'left', project: FEATURED_LINKS[8] }]} />
+    <TipBeat t0={29} rise={29.5} lower={30} t1={30.35} gesture="point-right" tips={[{ track: 'final-right', dir: 'right', project: FEATURED_LINKS[10] }]} />
+    <TipBeat t0={30.6} rise={31} lower={31.6} t1={31.9} gesture="point-left" tips={[{ track: 'final-left', dir: 'left', project: FEATURED_LINKS[11] }]} />
     <Beat t0={35.2} t1={36.6} fx="wipe" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Các kênh của tôi</p>
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng |kết nối|" /></h2>
