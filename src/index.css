@@ -1402,3 +1402,26 @@ html {
     transform: none;
   }
 }
+
+/* Mobile-first touch refinements: safe areas and narrow-screen navigation. */
+.cinema-hud-bar { min-width: 0; }
+.cinema-brand { min-width: 0; min-height: 44px; text-align: left; line-height: 1.15; }
+.cinema-navigation { flex-shrink: 0; }
+.cinema-brand:focus-visible, .mobile-links-toggle:focus-visible,
+.project-card:focus-visible, .gs-link:focus-visible {
+  outline: 2px solid var(--room-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 699px) {
+  .cinema-brand { font-size: clamp(0.85rem, 4vw, 1rem); }
+  .cinema-navigation { gap: 0.4rem; }
+  .mobile-links-toggle { padding-inline: 0.6rem; white-space: nowrap; }
+  .mobile-links-panel { width: min(23rem, calc(100% - 1.5rem)); }
+  .gs-beat[data-dock='2'] .project-card-content { flex: 1; min-width: 0; }
+  .gs-beat[data-dock='2'] .project-card-title { overflow-wrap: anywhere; }
+}
+@media (max-height: 500px) and (max-width: 1023px) {
+  .gs-beat[data-dock='2'] { gap: 0.3rem; }
+  .gs-beat[data-dock='2'] .project-card-image { max-height: 4rem; }
+  .gs-beat[data-dock='2'] .project-card-content { padding-block: 0.35rem; }
+}
