@@ -112,4 +112,5 @@ export const FEATURED_LINKS = [
   { title: 'Theme9K', subtitle: 'Khám phá chủ đề thiết kế', href: 'https://theme9k.vercel.app/', image: 'theme9k.svg' },
   { title: 'WikiRace', subtitle: 'Đua khám phá Wikipedia cùng bạn bè', href: 'https://khanhlegood2.github.io/WikiRace/', image: 'wikirace.svg' },
   { title: '9K Highlights', subtitle: 'Đọc, đánh dấu và đặt câu hỏi', href: 'https://9k-highlights.vercel.app/', image: 'highlights.svg' },
+  { title: 'Game9K.com', subtitle: 'Khám phá Game9K', href: 'http://game9k.com/', image: 'game9k.svg' },
 ] as const;
