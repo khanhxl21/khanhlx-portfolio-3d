@@ -51,18 +51,18 @@ export const CinemaHUD: React.FC<CinemaHUDProps> = ({
         />
       </div>
 
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 pt-4 sm:px-10">
+      <div className="cinema-hud-bar mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 pt-4 sm:px-10">
         <button
           type="button"
           onClick={() => onNavigateSection('act-studio')}
-          className="pointer-events-auto font-display text-base font-extrabold tracking-wide text-white transition hover:text-[color:var(--room-accent)] sm:text-xl [text-shadow:0_2px_12px_rgb(0_0_0/0.85)]"
+          className="cinema-brand pointer-events-auto font-display text-base font-extrabold tracking-wide text-white transition hover:text-[color:var(--room-accent)] sm:text-xl [text-shadow:0_2px_12px_rgb(0_0_0/0.85)]"
         >
           {PROFILE.fullName}
         </button>
 
         <nav
-          aria-label="Primary"
-          className="pointer-events-auto flex items-center gap-5 sm:gap-7"
+          aria-label="Điều hướng chính"
+          className="cinema-navigation pointer-events-auto flex items-center gap-5 sm:gap-7"
         >
           {PRIMARY_NAV_ITEMS.map((item) => {
             const isHighlighted = activeAct === item.act;
@@ -87,7 +87,7 @@ export const CinemaHUD: React.FC<CinemaHUDProps> = ({
             type="button"
             className="mobile-links-toggle"
             aria-expanded={linksOpen}
-            aria-controls="mobile-links-panel"
+            aria-controls={linksOpen ? "mobile-links-panel" : undefined}
             onClick={() => setLinksOpen((open) => !open)}
           >
             {linksOpen ? 'Đóng' : 'Tất cả link'}
