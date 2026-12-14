@@ -152,6 +152,7 @@ export const GestureStage: React.FC<GestureStageProps> = ({ onBackToTop }) => (
       { track: 'final-both-l', dir: 'left', project: FEATURED_LINKS[12] },
       { track: 'final-both-r', dir: 'right', project: FEATURED_LINKS[13] },
     ]} />
+    <TipBeat t0={33.5} rise={33.9} lower={34.6} t1={34.9} gesture="point-up" tips={[{ track: 'final-up-left', dir: 'left', project: FEATURED_LINKS[14] }]} />
     <Beat t0={35.2} t1={36.6} fx="wipe" gesture="calm" place={{ kind: 'low' }}>
       <p className="cinema-kicker">Các kênh của tôi</p>
       <h2 className="cinema-display-title cinema-scene-title mt-2"><Title text="Cùng |kết nối|" /></h2>
