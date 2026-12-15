@@ -1425,3 +1425,28 @@ html {
   .gs-beat[data-dock='2'] .project-card-image { max-height: 4rem; }
   .gs-beat[data-dock='2'] .project-card-content { padding-block: 0.35rem; }
 }
+
+/* Cards grow gently from the pointing hand as the existing video-synced beat appears.
+   The card remains a native link; only its visual scale changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .gs-beat[data-tips] .project-card {
+    scale: calc(0.96 + 0.04 * var(--beat-a, 1));
+    transform-origin: left center;
+    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  }
+  .gs-tip[data-dir='left'] .project-card { transform-origin: right center; }
+  .gs-tip[data-fit='dock'] .project-card { transform-origin: center bottom; }
+  .gs-beat[data-tips] .project-card:active {
+    transform: scale(0.98);
+    border-color: var(--gs-accent);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .project-card:hover, .project-card:focus-visible, .project-card:active {
+    scale: 1;
+    transform: none;
+    transition: none;
+  }
+}
